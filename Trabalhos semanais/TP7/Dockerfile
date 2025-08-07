@@ -1,0 +1,13 @@
+# base ubuntu official image 
+FROM ubuntu
+
+# Copy openjdk 17 from another image
+ENV JAVA_HOME=/opt/java/openjdk
+COPY --from=eclipse-temurin:17 $JAVA_HOME $JAVA_HOME
+ENV PATH=$PATH:$JAVA_HOME/bin
+
+# working directory inside docker image
+WORKDIR /home/sd
+
+# copy the jar created by assembly to the docker image
+COPY target/*jar-with-dependencies.jar sd2324.jar

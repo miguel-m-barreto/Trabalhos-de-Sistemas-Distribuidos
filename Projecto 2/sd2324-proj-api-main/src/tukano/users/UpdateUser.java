@@ -1,0 +1,33 @@
+package tukano.users;
+
+import tukano.api.User;
+
+import java.io.IOException;
+import java.util.logging.Logger;
+
+public class UpdateUser {
+    private static Logger Log = Logger.getLogger(UpdateUser.class.getName());
+
+    public static void main(String[] args) throws IOException {
+        if (args.length != 5) {
+            System.err.println("Use: java lab2.clients.CreateUser url userId password email displayName ");
+            return;
+        }
+
+        String serverUrl = args[0];
+        String userId = args[1];
+        String password = args[2];
+        String email = args[3];
+        String displayName = args[4];
+
+        ClientFactory f = new ClientFactory();
+        var client = f.getClient(serverUrl);
+
+        var user = new User(userId, password, email, displayName);
+        var result = client.updateUser(userId, password, user);
+        if (result.isOK())
+            Log.info("Update user:" + result.value());
+        else
+            Log.info("Update user failed with error: " + result.error());
+    }
+}

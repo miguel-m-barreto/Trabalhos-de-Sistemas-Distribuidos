@@ -1,0 +1,118 @@
+keystores created:
+keystores passwords: keystore
+
+1. users:
+
+keytool -ext SAN=dns:users0-ourorg -genkey -alias users0 -keyalg RSA -validity 365 -keystore ks_users0.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+
+2. shorts:
+
+keytool -ext SAN=dns:shorts0-ourorg -genkey -alias shorts0 -keyalg RSA -validity 365 -keystore ks_shorts0.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+--
+
+keytool -ext SAN=dns:shorts1-ourorg -genkey -alias shorts1 -keyalg RSA -validity 365 -keystore ks_shorts1.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+--
+
+keytool -ext SAN=dns:shorts2-ourorg -genkey -alias shorts2 -keyalg RSA -validity 365 -keystore ks_shorts2.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+
+3. blobs:
+
+keytool -ext SAN=dns:blobs0-ourorg -genkey -alias blobs0 -keyalg RSA -validity 365 -keystore ks_blobs0.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+--
+
+keytool -ext SAN=dns:blobs1-ourorg -genkey -alias blobs1 -keyalg RSA -validity 365 -keystore ks_blobs1.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+--
+
+keytool -ext SAN=dns:blobs2-ourorg -genkey -alias blobs2 -keyalg RSA -validity 365 -keystore ks_blobs2.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+--
+
+keytool -ext SAN=dns:blobs3-ourorg -genkey -alias blobs3 -keyalg RSA -validity 365 -keystore ks_blobs3.jks -storetype pkcs12
+
+CN=61891-62591, OU=FCT, O=FCT, L=Mt. da Caparica, ST=Mt. da Caparica, C=PT
+
+
+-----
+
+
+Self Signed Certs:
+
+1. users:
+keytool -exportcert -alias users0 -keystore ks_users0.jks -file ssc_users0.cert
+
+2. shorts:
+keytool -exportcert -alias shorts0 -keystore ks_shorts0.jks -file ssc_shorts0.cert
+keytool -exportcert -alias shorts1 -keystore ks_shorts1.jks -file ssc_shorts1.cert
+keytool -exportcert -alias shorts2 -keystore ks_shorts2.jks -file ssc_shorts2.cert
+
+3. blobs:
+keytool -exportcert -alias blobs0 -keystore ks_blobs0.jks -file ssc_blobs0.cert
+keytool -exportcert -alias blobs1 -keystore ks_blobs1.jks -file ssc_blobs1.cert
+keytool -exportcert -alias blobs2 -keystore ks_blobs2.jks -file ssc_blobs2.cert
+keytool -exportcert -alias blobs3 -keystore ks_blobs3.jks -file ssc_blobs3.cert
+
+
+-----
+
+TrustStore:
+pass: truststore
+
+1.
+keytool -importcert -file ssc_users0.cert -alias users0 -keystore client_ts.jks
+
+2.
+keytool -importcert -file ssc_shorts0.cert -alias shorts0 -keystore client_ts.jks
+keytool -importcert -file ssc_shorts1.cert -alias shorts1 -keystore client_ts.jks
+keytool -importcert -file ssc_shorts2.cert -alias shorts2 -keystore client_ts.jks
+
+3. blobs:
+keytool -importcert -file ssc_blobs0.cert -alias blobs0 -keystore client_ts.jks
+keytool -importcert -file ssc_blobs1.cert -alias blobs1 -keystore client_ts.jks
+keytool -importcert -file ssc_blobs2.cert -alias blobs2 -keystore client_ts.jks
+keytool -importcert -file ssc_blobs3.cert -alias blobs3 -keystore client_ts.jks
+
+
+-------------------------------------------------------------------------------------------
+
+
+CHECK TRUSTSTORE CONTENT:
+keytool -list -keystore client_ts.jks -storepass truststore -v
+
+------------------------------------------------------------------------------------------
+
+add ss-certificates to Cacerts
+pass: changeit
+
+1.
+keytool -importcert -file ssc_users0.cert -alias users0 -keystore cacerts
+
+2.
+keytool -importcert -file ssc_shorts0.cert -alias shorts0 -keystore cacerts
+keytool -importcert -file ssc_shorts1.cert -alias shorts1 -keystore cacerts
+keytool -importcert -file ssc_shorts2.cert -alias shorts2 -keystore cacerts
+
+3. blobs:
+keytool -importcert -file ssc_blobs0.cert -alias blobs0 -keystore cacerts
+keytool -importcert -file ssc_blobs1.cert -alias blobs1 -keystore cacerts
+keytool -importcert -file ssc_blobs2.cert -alias blobs2 -keystore cacerts
+keytool -importcert -file ssc_blobs3.cert -alias blobs3 -keystore cacerts
